@@ -1,0 +1,63 @@
+flowchart TB
+  %% Serenity production architecture
+  %% Deployment is separate from the live request path.
+
+  subgraph DEPLOY["01 · Deployment flow"]
+    direction TB
+    GH["GitHub repository<br/>main branch"]
+    CFDEP["Cloudflare Pages deployment<br/>Frontend/ · npm run build → dist/<br/>React + Vite static frontend"]
+    RDEP["Railway backend deployment<br/>Backend/ · Dockerfile<br/>Java 21 multi-stage build"]
+    GH -.->|"Frontend deploy"| CFDEP
+    GH -.->|"Backend deploy"| RDEP
+  end
+
+  subgraph RUNTIME["02 · Production runtime and request flow"]
+    direction LR
+    B["User's browser"]
+
+    subgraph CF["Cloudflare Pages"]
+      direction TB
+      UI["React + Vite frontend<br/>Static application UI"]
+      FN["Pages Function<br/>/api/* reverse proxy"]
+    end
+
+    subgraph RAILWAY["Railway project · private network"]
+      direction LR
+      subgraph APP["Spring Boot backend service · Docker container"]
+        direction TB
+        SEC["Spring Security filter chain"]
+        CTRL["REST controllers"]
+        SVC["Service layer"]
+        JPA["Spring Data JPA / Hibernate"]
+        FLY["Flyway schema migrations"]
+        SEC --> CTRL --> SVC --> JPA
+      end
+      DB[("Railway-managed MySQL<br/>serenity_db")]
+      VOL["Railway Volume<br/>mounted at /var/lib/mysql"]
+      JPA -->|"SQL over private network"| DB
+      FLY -.->|"Applies schema migrations"| DB
+      VOL ---|"Persists database files"| DB
+    end
+
+    B -->|"Load application over HTTPS"| UI
+    B -->|"Same-origin HTTPS · /api/*"| FN
+    FN -->|"Forwarded HTTPS · BACKEND_ORIGIN"| SEC
+  end
+
+  subgraph NOTES["03 · Implementation notes"]
+    direction LR
+    AUTH["Session-based authentication<br/>JSESSIONID · HttpOnly<br/>BCrypt passwords · CSRF token/header"]
+    STORAGE["Database persistence<br/>Railway Volume · /var/lib/mysql<br/>MySQL is a separate managed service"]
+    OPS["Operational consideration<br/>Single backend replica<br/>In-memory sessions may be invalidated on restart/redeploy"]
+  end
+
+  classDef source fill:#f1f5f9,stroke:#64748b,color:#0f172a,stroke-width:1.5px;
+  classDef cloud fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e,stroke-width:1.5px;
+  classDef edge fill:#f0f9ff,stroke:#0ea5e9,color:#0c4a6e,stroke-width:1.5px;
+  classDef app fill:#ecfdf5,stroke:#059669,color:#064e3b,stroke-width:1.5px;
+  classDef data fill:#fff7ed,stroke:#ea580c,color:#7c2d12,stroke-width:1.5px;
+  class GH source;
+  class CFDEP,RDEP cloud;
+  class B,UI,FN edge;
+  class SEC,CTRL,SVC,JPA,FLY,AUTH app;
+  class DB,VOL,STORAGE,OPS data;
