@@ -92,9 +92,10 @@ A look at Serenity on desktop and mobile.
 
 ### Mobile Experience
 
-| Homepage | Dashboard | Analytics |
-|:---:|:---:|:---:|
-| ![Serenity homepage on mobile](docs/screenshots/mobile/01-homepage.jpg) | ![Serenity dashboard on mobile](docs/screenshots/mobile/02-dashboard.jpg) | ![Serenity analytics on mobile](docs/screenshots/mobile/03-analytics.jpg) |
+Experience Serenity's responsive mobile interface through these device-framed previews.
+
+[![Serenity Mobile Experience](docs/screenshots/mobile/serenity-mobile-showcase.png)](docs/screenshots/mobile/serenity-mobile-showcase.png)
+
 
 ---
 
