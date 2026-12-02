@@ -157,63 +157,63 @@ Only versions confirmed in the project documentation are listed. Exact dependenc
 
 ### Frontend
 
-| Technology | Purpose |
-|---|---|
-| **React 19** | User interface development |
-| **JavaScript (JSX)** | Application logic and UI components |
-| **Vite 8** | Development server and production build |
-| **React Router 7** | Client-side routing and navigation |
-| **Tailwind CSS 3** | Utility-first styling |
-| **PostCSS** | CSS processing (configured in `postcss.config.js`) |
-| **Framer Motion** | UI animations and transitions |
-| **Lucide React** | Icons |
+| Tool / Technology | Badge | Purpose |
+|---|---|---|
+| **React 19** | ![React 19](https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB) | User interface development |
+| **JavaScript (JSX)** | ![JavaScript JSX](https://img.shields.io/badge/JavaScript-JSX-F7DF1E?style=for-the-badge&logo=javascript&logoColor=000000) | Application logic and UI components |
+| **Vite 8** | ![Vite 8](https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=FFFFFF) | Development server and production build |
+| **React Router 7** | ![React Router 7](https://img.shields.io/badge/React_Router-7-CA4245?style=for-the-badge&logo=reactrouter&logoColor=FFFFFF) | Client-side routing and navigation |
+| **Tailwind CSS 3** | ![Tailwind CSS 3](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=FFFFFF) | Utility-first styling |
+| **PostCSS** | ![PostCSS](https://img.shields.io/badge/PostCSS-CSS_Processing-DD3A0A?style=for-the-badge&logo=postcss&logoColor=FFFFFF) | CSS processing (configured in `postcss.config.js`) |
+| **Framer Motion** | ![Framer Motion](https://img.shields.io/badge/Framer_Motion-Animations-0055FF?style=for-the-badge&logo=framer&logoColor=FFFFFF) | UI animations and transitions |
+| **Lucide React** | ![Lucide React](https://img.shields.io/badge/Lucide_React-Icons-F56565?style=for-the-badge) | Icons |
 
 ### Backend
 
-| Technology | Purpose |
-|---|---|
-| **Java 21** | Programming language and runtime |
-| **Spring Boot 4.1.2** | Application framework |
-| **Spring Web MVC** | REST controllers and HTTP handling |
-| **Spring Data JPA** | Repository-based data access |
-| **Hibernate** | ORM and schema validation |
-| **Maven Wrapper** | Build tooling without a separate Maven installation |
+| Tool / Technology | Badge | Purpose |
+|---|---|---|
+| **Java 21** | ![Java 21](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=FFFFFF) | Programming language and runtime |
+| **Spring Boot 4.1.2** | ![Spring Boot 4.1.2](https://img.shields.io/badge/Spring_Boot-4.1.2-6DB33F?style=for-the-badge&logo=springboot&logoColor=FFFFFF) | Application framework |
+| **Spring Web MVC** | ![Spring Web MVC](https://img.shields.io/badge/Spring_Web_MVC-REST_API-6DB33F?style=for-the-badge&logo=spring&logoColor=FFFFFF) | REST controllers and HTTP handling |
+| **Spring Data JPA** | ![Spring Data JPA](https://img.shields.io/badge/Spring_Data_JPA-Data_Access-6DB33F?style=for-the-badge&logo=spring&logoColor=FFFFFF) | Repository-based data access |
+| **Hibernate** | ![Hibernate](https://img.shields.io/badge/Hibernate-ORM-59666C?style=for-the-badge&logo=hibernate&logoColor=FFFFFF) | ORM and schema validation |
+| **Maven Wrapper** | ![Maven Wrapper](https://img.shields.io/badge/Maven_Wrapper-Build_Tooling-C71A36?style=for-the-badge&logo=apachemaven&logoColor=FFFFFF) | Build tooling without a separate Maven installation |
 
 ### Database
 
-| Technology | Purpose |
-|---|---|
-| **MySQL** | Relational database |
-| **MySQL Connector/J** | JDBC driver for MySQL |
-| **Flyway** | Versioned database migrations |
+| Tool / Technology | Badge | Purpose |
+|---|---|---|
+| **MySQL** | ![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1?style=for-the-badge&logo=mysql&logoColor=FFFFFF) | Relational database |
+| **MySQL Connector/J** | ![MySQL Connector J](https://img.shields.io/badge/MySQL_Connector_J-JDBC_Driver-4479A1?style=for-the-badge&logo=mysql&logoColor=FFFFFF) | JDBC driver for MySQL |
+| **Flyway** | ![Flyway](https://img.shields.io/badge/Flyway-Migrations-CC0200?style=for-the-badge&logo=flyway&logoColor=FFFFFF) | Versioned database migrations |
 
 ### Security
 
-| Technology | Purpose |
-|---|---|
-| **Spring Security** | Authentication, session security and CSRF protection |
-| **HTTP sessions** | Server-side authentication state (`JSESSIONID` cookie) |
-| **BCrypt** | Password hashing |
-| **CSRF tokens** | `XSRF-TOKEN` cookie and `X-XSRF-TOKEN` request header |
+| Tool / Technology | Badge | Purpose |
+|---|---|---|
+| **Spring Security** | ![Spring Security](https://img.shields.io/badge/Spring_Security-Authentication-6DB33F?style=for-the-badge&logo=springsecurity&logoColor=FFFFFF) | Authentication, session security and CSRF protection |
+| **HTTP sessions** | ![HTTP sessions](https://img.shields.io/badge/HTTP_Sessions-Server_Side_Auth-3B6E8F?style=for-the-badge) | Server-side authentication state (`JSESSIONID` cookie) |
+| **BCrypt** | ![BCrypt](https://img.shields.io/badge/BCrypt-Password_Hashing-6C5CE7?style=for-the-badge) | Password hashing |
+| **CSRF tokens** | ![CSRF tokens](https://img.shields.io/badge/CSRF_Tokens-Request_Protection-B7791F?style=for-the-badge) | `XSRF-TOKEN` cookie and `X-XSRF-TOKEN` request header |
 
 ### Development tools
 
-| Tool | Purpose |
-|---|---|
-| **Git and GitHub** | Version control and repository hosting |
-| **npm** | Frontend dependency management |
-| **ESLint** | Frontend linting (`npm run lint`) |
-| **Maven Wrapper** | Backend build and verification (`mvnw`, `mvnw.cmd`) |
-| **Docker** | Containerized backend build |
+| Tool / Technology | Badge | Purpose |
+|---|---|---|
+| **Git and GitHub** | ![Git and GitHub](https://img.shields.io/badge/Git_and_GitHub-Version_Control-24292F?style=for-the-badge) | Version control and repository hosting |
+| **npm** | ![npm](https://img.shields.io/badge/npm-Package_Manager-CB3837?style=for-the-badge&logo=npm&logoColor=FFFFFF) | Frontend dependency management |
+| **ESLint** | ![ESLint](https://img.shields.io/badge/ESLint-Linting-4B32C3?style=for-the-badge&logo=eslint&logoColor=FFFFFF) | Frontend linting (`npm run lint`) |
+| **Maven Wrapper** | ![Maven Wrapper](https://img.shields.io/badge/Maven_Wrapper-Backend_Build-C71A36?style=for-the-badge&logo=apachemaven&logoColor=FFFFFF) | Backend build and verification (`mvnw`, `mvnw.cmd`) |
+| **Docker** | ![Docker](https://img.shields.io/badge/Docker-Container_Build-2496ED?style=for-the-badge&logo=docker&logoColor=FFFFFF) | Containerized backend build |
 
 ### Deployment infrastructure
 
-| Platform | Purpose |
-|---|---|
-| **Cloudflare Pages** | Frontend hosting |
-| **Cloudflare Pages Functions** | Same-origin `/api/*` reverse proxy |
-| **Railway** | Production backend hosting |
-| **Railway MySQL** | Production database |
+| Tool / Technology | Badge | Purpose |
+|---|---|---|
+| **Cloudflare Pages** | ![Cloudflare Pages](https://img.shields.io/badge/Cloudflare_Pages-Frontend_Hosting-F38020?style=for-the-badge&logo=cloudflarepages&logoColor=FFFFFF) | Frontend hosting |
+| **Cloudflare Pages Functions** | ![Cloudflare Pages Functions](https://img.shields.io/badge/Cloudflare_Pages_Functions-API_Proxy-F38020?style=for-the-badge&logo=cloudflarepages&logoColor=FFFFFF) | Same-origin `/api/*` reverse proxy |
+| **Railway** | ![Railway](https://img.shields.io/badge/Railway-Backend_Hosting-0B0D0E?style=for-the-badge&logo=railway&logoColor=FFFFFF) | Production backend hosting |
+| **Railway MySQL** | ![Railway MySQL](https://img.shields.io/badge/Railway_MySQL-Production_Database-4479A1?style=for-the-badge&logo=mysql&logoColor=FFFFFF) | Production database |
 
 ---
 
