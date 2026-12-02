@@ -1,12 +1,10 @@
-# 🌿 Serenity — Wellness Application
+# 🌿 Serenity — Wellness Application                                                                                                                        |                          [Live Application](https://serenity-wellness-app.pages.dev)
 
 *Still your mind. Find your center.*
 
 Serenity is a full-stack wellness web application for **mood tracking**, **personal wellness insights**, **guided breathing activities** and interactive wellness experiences. It combines a **React** frontend with a **Java Spring Boot** REST API and a **MySQL** database.
 
-**Repository:** [pratikp3280/serenity-wellness-app](https://github.com/pratikp3280/serenity-wellness-app)
 
-<!-- Add the live application link here once the production URL is confirmed. -->
 
 [![React 19](https://img.shields.io/badge/React-19-20232A?logo=react&logoColor=61DAFB)](https://react.dev/)
 [![Vite 8](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
@@ -39,12 +37,11 @@ Serenity is a full-stack wellness web application for **mood tracking**, **perso
 8. 🗄️ [Database Design](#8-database-design)
 9. 📁 [Project Structure](#9-project-structure)
 10. 🚀 [Getting Started](#10-getting-started)
-11. 🧪 [Testing and Verification](#11-testing-and-verification)
-12. ☁️ [Deployment](#12-deployment)
-13. ⚠️ [Limitations and Future Improvements](#13-limitations-and-future-improvements)
-14. 🤝 [Contributing](#14-contributing)
-15. 📜 [License](#15-license)
-16. 👨‍💻 [Author](#16-author)
+11. ☁️ [Deployment](#11-deployment)
+12. ⚠️ [Limitations and Future Improvements](#12-limitations-and-future-improvements)
+13. 🤝 [Contributing](#13-contributing)
+14. 📜 [License](#14-license)
+15. 📬 [Author](#15--author)
 
 </details>
 
@@ -71,28 +68,33 @@ Serenity gives users an accessible space to record how they feel, review their m
 The frontend always calls the API through same-origin `/api/*` routes. A Vite proxy handles those routes locally, and a Cloudflare Pages Function handles them in production. This design supports Serenity's session cookies and CSRF protection.
 
 > [!NOTE]
-> Not every screen is backed by persistent data. Mood tracking, analytics, authentication and testimonials use the backend, while programs, blogs and guided sessions are frontend-managed. See [Features and Functionalities](#3-features-and-functionalities) and [Limitations and Future Improvements](#13-limitations-and-future-improvements).
+> Not every screen is backed by persistent data. Mood tracking, analytics, authentication and testimonials use the backend, while programs, blogs and guided sessions are frontend-managed. See [Features and Functionalities](#3-features-and-functionalities) and [Limitations and Future Improvements](#12-limitations-and-future-improvements).
 
 ---
 
 ## 2. Application Preview
 
-Screenshots of the application are stored in the repository under `docs/screenshots/`.
-
-| Experience | Location | Screens covered |
-|---|---|---|
-| **Desktop** | `docs/screenshots/desktop/` | Dashboard, Homepage, Mood check-in, Mood analytics, Guided breathing, Blogs |
-| **Mobile** | `docs/screenshots/mobile/` | Homepage, Dashboard, Analytics |
-
-<!--
-Insert the verified screenshot tags here after confirming the exact filenames, for example:
+A look at Serenity on desktop and mobile.
 
 ### Desktop Experience
-![Serenity dashboard on desktop](docs/screenshots/desktop/<exact-filename>.png)
+
+| Dashboard | Homepage |
+|:---:|:---:|
+| ![Serenity dashboard on desktop](docs/screenshots/desktop/00-Dashboard.png) | ![Serenity homepage on desktop](docs/screenshots/desktop/01-homepage.png) |
+
+| Mood Check-in | Mood Analytics |
+|:---:|:---:|
+| ![Serenity mood check-in on desktop](docs/screenshots/desktop/02-mood-check-in.png) | ![Serenity mood analytics on desktop](docs/screenshots/desktop/03-mood-analytics.png) |
+
+| Guided Breathing | Blogs |
+|:---:|:---:|
+| ![Serenity guided breathing on desktop](docs/screenshots/desktop/04-guided-breathing.png) | ![Serenity blogs page on desktop](docs/screenshots/desktop/05-blogs.png) |
 
 ### Mobile Experience
-![Serenity dashboard on mobile](docs/screenshots/mobile/<exact-filename>.png)
--->
+
+| Homepage | Dashboard | Analytics |
+|:---:|:---:|:---:|
+| ![Serenity homepage on mobile](docs/screenshots/mobile/01-homepage.jpg) | ![Serenity dashboard on mobile](docs/screenshots/mobile/02-dashboard.jpg) | ![Serenity analytics on mobile](docs/screenshots/mobile/03-analytics.jpg) |
 
 ---
 
@@ -218,19 +220,7 @@ Only versions confirmed in the project documentation are listed. Exact dependenc
 
 ### System overview
 
-```mermaid
-flowchart TB
-    Browser["User browser"]
-    Frontend["React frontend"]
-    Backend["Spring Boot REST API"]
-    ORM["Spring Data JPA / Hibernate"]
-    Database[("MySQL database")]
-
-    Browser --> Frontend
-    Frontend --> Backend
-    Backend --> ORM
-    ORM --> Database
-```
+![Serenity Production Architecture](docs/architecture/Serenity_Production_Architecture1.png)
 
 ### Frontend architecture
 
@@ -364,7 +354,7 @@ sequenceDiagram
 
 ### Deployment architecture
 
-The production topology is shown in the diagram above and described in [Deployment](#12-deployment).
+The production topology is shown in the diagram above and described in [Deployment](#11-deployment).
 
 ---
 
@@ -449,130 +439,13 @@ Illustrative response:
 
 ## 8. Database Design
 
-### Overview
-
-Serenity stores its data in **MySQL**. The schema is created and evolved by **Flyway** migrations, and Hibernate only **validates** it against the entity mappings.
-
-| Item | Location |
-|---|---|
-| JPA entities | `Backend/src/main/java/com/serenity/entity/` |
-| Repository interfaces | `Backend/src/main/java/com/serenity/repository/` |
-| Flyway migrations | `Backend/src/main/resources/db/migration/` |
-
-### Core entities
-
-| Entity | Responsibility |
-|---|---|
-| `User` | Registered user information |
-| `MoodEntry` | Selected mood, optional journal note and recording timestamp |
-| `Testimonial` | User ratings, feedback and moderation status |
-
-The authoritative definition of tables, columns, data types, keys and constraints is the set of SQL files in the migration directory.
-
-### Flyway and Hibernate responsibilities
-
-| Tool | Responsibility |
-|---|---|
-| **Flyway** | Applies pending SQL migrations automatically when the application starts |
-| **Hibernate** | Validates the schema against entity mappings; it does not generate or modify tables |
-
-```properties
-spring.jpa.hibernate.ddl-auto=validate
-```
-
-### Tables not integrated into the backend
-
-> [!IMPORTANT]
-> A `breathing_sessions` table exists in the Flyway migration history, but it is **not** integrated into a corresponding JPA entity, repository or REST API. Guided breathing in the frontend does not store data in it.
-
-> [!WARNING]
-> **Production Migration Safety:** Never modify Flyway migrations that have already been applied to production. Create new migrations for future schema changes.
+![Serenity Database Schema](docs/database/database_schema1.png)
 
 ---
 
 ## 9. Project Structure
 
-```text
-serenity-wellness-app/
-├── Backend/
-│   ├── .mvn/
-│   │   └── wrapper/                  Maven Wrapper configuration
-│   │
-│   ├── src/
-│   │   ├── main/
-│   │   │   ├── java/com/serenity/
-│   │   │   │   ├── config/           Security and password configuration
-│   │   │   │   ├── controller/       REST API controllers
-│   │   │   │   ├── converter/        JPA attribute converters
-│   │   │   │   ├── demo/             Optional repository demo runner
-│   │   │   │   ├── dto/              API request and response objects
-│   │   │   │   ├── entity/           JPA entities
-│   │   │   │   ├── enums/            Application enumerations
-│   │   │   │   ├── exception/        Exception handling
-│   │   │   │   ├── repository/       Spring Data JPA repositories
-│   │   │   │   ├── service/          Business logic
-│   │   │   │   └── SerenityBackendApplication.java
-│   │   │   │
-│   │   │   └── resources/
-│   │   │       ├── db/migration/     Flyway SQL migrations
-│   │   │       └── application.properties
-│   │   │
-│   │   └── test/
-│   │       └── java/com/serenity/
-│   │           └── SerenityBackendApplicationTests.java
-│   │
-│   ├── Dockerfile
-│   ├── pom.xml
-│   ├── mvnw
-│   ├── mvnw.cmd
-│   └── README.md
-│
-├── Frontend/
-│   ├── functions/
-│   │   └── api/
-│   │       └── [[path]].js           Cloudflare API reverse proxy
-│   │
-│   ├── public/
-│   │   ├── _routes.json              Cloudflare Functions route configuration
-│   │   └── static assets
-│   │
-│   ├── src/
-│   │   ├── Layouts/                  Shared application layouts
-│   │   ├── assets/                   Imported frontend assets
-│   │   ├── components/               Reusable UI components
-│   │   │   └── authenticated/        Components for authenticated pages
-│   │   ├── context/                  Shared application state
-│   │   ├── data/                     Frontend-managed static content
-│   │   ├── pages/                    Route-level application pages
-│   │   ├── services/
-│   │   │   └── api.js                Centralized API communication
-│   │   ├── App.jsx                   Application routes and route protection
-│   │   ├── main.jsx                  React application entry point
-│   │   └── index.css                 Global styles
-│   │
-│   ├── index.html
-│   ├── package.json
-│   ├── package-lock.json
-│   ├── vite.config.js
-│   ├── tailwind.config.js
-│   ├── postcss.config.js
-│   └── README.md
-│
-├── docs/
-│   ├── architecture/                 Architecture diagrams
-│   ├── database/                     Database documentation
-│   ├── project_structure/            Project structure documentation
-│   └── screenshots/
-│       ├── desktop/                  Desktop screenshots
-│       └── mobile/                   Mobile screenshots
-│
-└── README.md
-```
-
-Generated folders such as `node_modules/`, `target/` and `dist/` are not shown.
-
-> [!TIP]
-> Each application has its own README with more detail: [Backend README](Backend/README.md) and [Frontend README](Frontend/README.md).
+![Serenity Project Structure](docs/project_structure/project_file_structure.png)
 
 ---
 
@@ -592,6 +465,8 @@ Generated folders such as `node_modules/`, `target/` and `dist/` are not shown.
 | **Git** | Any recent version |
 
 Maven does not need to be installed separately. The repository includes the Maven Wrapper.
+
+Each application also has its own README: [Backend README](Backend/README.md) and [Frontend README](Frontend/README.md).
 
 ### 1. Clone the repository
 
@@ -737,44 +612,7 @@ The frontend calls relative `/api/*` paths. During local development, Vite (conf
 
 ---
 
-## 11. Testing and Verification
-
-> [!NOTE]
-> No commands were executed while preparing this README, and no test results are claimed here. The table lists the available checks and what each covers.
-
-### Available checks
-
-| Check | Command | Directory | Covers |
-|---|---|---|---|
-| Backend verification | `./mvnw clean verify` (macOS / Linux) or `.\mvnw.cmd clean verify` (PowerShell) | `Backend/` | Cleans previous output, compiles, runs the available tests and verifies the build |
-| Frontend production build | `npm run build` | `Frontend/` | Builds the application into `dist/`; does **not** run ESLint |
-| Frontend linting | `npm run lint` | `Frontend/` | ESLint checks |
-| Frontend preview | `npm run preview` | `Frontend/` | Serves the production build locally |
-
-### Current test coverage
-
-- **Backend:** the automated suite contains a Spring Boot **context-load test** (`SerenityBackendApplicationTests.java`). It confirms that the application context initializes, but it does **not** cover controllers, services or database integration.
-- **Frontend:** no automated test script is currently listed. ESLint is configured, and existing lint findings are being addressed as part of ongoing maintenance.
-
-### Manual verification
-
-- [ ] `GET /api/health` returns `UP` for the `Serenity` application.
-- [ ] The frontend loads at `http://localhost:5173`.
-- [ ] Registration and login succeed, and `GET /api/auth/me` returns the current user afterward.
-- [ ] A mood check-in appears in Mood History and is reflected in Analytics.
-- [ ] A testimonial can be submitted and retrieved through `GET /api/testimonials/me`.
-- [ ] In a deployed environment, `/api/health` is reachable on the frontend's own origin through the Cloudflare Pages Function.
-
-### Recommended tests not yet implemented
-
-- Controller tests for the REST endpoints and their security requirements.
-- Service-level tests for business logic and analytics.
-- Database integration tests against a MySQL instance.
-- Automated frontend tests.
-
----
-
-## 12. Deployment
+## 11. Deployment
 
 ### Production topology
 
@@ -787,6 +625,21 @@ The frontend calls relative `/api/*` paths. During local development, Vite (conf
 | Database | Railway MySQL | Production MySQL database |
 
 The architecture diagram is in [Production architecture](#production-architecture).
+
+### Cloudflare Pages frontend configuration
+
+| Setting | Value |
+|---|---|
+| Root Directory | `Frontend/` |
+| Build Command | `npm run build` |
+| Build Output Directory | `dist/` |
+
+### Railway MySQL persistence
+
+| Setting | Value |
+|---|---|
+| Database Service | Railway MySQL |
+| Persistent Volume Mount | `/var/lib/mysql` |
 
 ### Same-origin API forwarding
 
@@ -824,11 +677,11 @@ The backend is built with `Backend/Dockerfile`:
 
 - Database changes go through new Flyway migrations. Never modify a migration that has already been applied to production.
 - Sessions are stored in memory, with no shared persistent session store, so they are not shared between multiple backend instances.
-- Platform-specific settings, such as Cloudflare Pages build settings and Railway service configuration, are not stored in this repository.
+- Platform settings are configured in the Cloudflare and Railway dashboards rather than in this repository. The tables above document the current configuration.
 
 ---
 
-## 13. Limitations and Future Improvements
+## 12. Limitations and Future Improvements
 
 ### Current limitations
 
@@ -866,7 +719,7 @@ The following are potential enhancements and are **not** implemented today:
 
 ---
 
-## 14. Contributing
+## 13. Contributing
 
 Contributions and bug reports are welcome.
 
@@ -919,19 +772,39 @@ Open an issue in the [repository](https://github.com/pratikp3280/serenity-wellne
 
 ---
 
-## 15. License
+### 14. License  |  [GitHub Repository](https://github.com/pratikp3280/serenity-wellness-app)
 
-A license has not been specified for this project yet.
+This project is licensed under the MIT License.
 
-<!-- If a LICENSE file exists in the repository root, replace the line above with its name and a link, for example: [MIT License](LICENSE). Only state a license that the file actually contains. -->
+See the [LICENSE](LICENSE) file for details.
 
 ---
 
-## 16. Author
+## 15. 📬 Author
 
-**Pratik**
+**Pratik P Patil**
 
-Software Developer and Creator of Serenity.
+Software Developer and Creator of [Serenity](https://serenity-wellness-app.pages.dev).
 
-- **GitHub:** [pratikp3280](https://github.com/pratikp3280)
-- **Project repository:** [pratikp3280/serenity-wellness-app](https://github.com/pratikp3280/serenity-wellness-app)
+📱 **Mobile:** [+91-8217483820](tel:+918217483820)  
+📧 **Email:** [pratikppatil528@gmail.com](mailto:pratikppatil528@gmail.com)
+
+### 🌐 Connect With Me
+
+<p align="left">
+  <a href="https://github.com/pratikp3280" target="_blank" rel="noopener noreferrer">
+    <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Profile" />
+  </a>
+
+  <a href="https://www.linkedin.com/in/pratik-p-patil-1485aa1bb/" target="_blank" rel="noopener noreferrer">
+    <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn Profile" />
+  </a>
+
+  <a href="mailto:pratikppatil528@gmail.com">
+    <img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
+  </a>
+</p>
+
+---
+
+⭐ *If you found this project useful, feel free to star the repository and connect with me!* 🚀
